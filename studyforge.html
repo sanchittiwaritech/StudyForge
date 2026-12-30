@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STUDYFORGE — Upload notes, get revision-ready study sets</title>
+<meta name="description" content="STUDYFORGE is an independent study app. Upload PDFs, slides, photos of handwritten notes or pasted text and get clean chapter notes, flashcards with spaced repetition, quizzes with explanations, ask-your-notes answers with page references, and a printable one-page revision sheet. Everything is made only from your uploaded material, right on your device.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STUDYFORGE">
+<meta property="og:title" content="STUDYFORGE — Notes in, exam-ready study set out">
+<meta property="og:description" content="Upload your material. Get clean notes, flashcards with spaced repetition, quizzes, and a dense printable revision sheet — AI-generated only from what you uploaded.">
+<meta name="theme-color" content="#08090c">
+<script>try{var __t=localStorage.getItem('studyforge_theme_v1');if(__t)document.documentElement.dataset.theme=__t;}catch(e){}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="STUDYFORGE">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="studyforge.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="studyforge.css?v=8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+</head>
+<body>
+
+<canvas class="sf-ambient-canvas no-print" id="sfAmbientCanvas" aria-hidden="true"></canvas>
+
+<header class="topbar no-print">
+  <a class="brand" href="studyforge.html"><span class="brand-mark">📚</span> STUDY<span class="accent">FORGE</span></a>
+  <nav class="topnav">
+    <select class="theme-select" id="themeSelect" aria-label="App theme">
+      <option value="midnight">🌙 Midnight</option>
+      <option value="ocean">🌊 Ocean</option>
+      <option value="royal">🔮 Royal</option>
+      <option value="forest">🌿 Forest</option>
+      <option value="light">☀️ Light</option>
+      <option value="vintage">🕰️ Vintage</option>
+    </select>
+    <a href="#upload" class="active">Forge</a>
+    <a href="studyforge-features.html">Features</a>
+    <a href="studyforge-thankyou.html">Thank You</a>
+  </nav>
+</header>
+
+<section class="hero no-print">
+  <div class="hero-copy">
+    <div class="hero-kicker"><span class="hero-dot" aria-hidden="true"></span> Private &amp; free · Runs right on your device</div>
+    <h1>
+      <span class="hero-line"><span>Notes in.</span></span>
+      <span class="hero-line"><span class="accent">Exam-ready study set</span><span> out.</span></span>
+    </h1>
+    <p>Upload PDFs, slides, handwritten-note photos or pasted text. STUDYFORGE compiles chapter-by-chapter notes, a slide-synchronized lesson film, SM-2 flashcards, grounded quizzes with citations, and a printable one-page broadsheet directly from <b>your</b> pages.</p>
+    <div class="hero-chips">
+      <span><svg class="sf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> PDF · PPTX · DOCX · OCR</span>
+      <span><svg class="sf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg> Narrated slide deck</span>
+      <span><svg class="sf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg> SM-2 spaced repetition</span>
+      <span><svg class="sf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Printable sheet</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn-cta" href="#upload">
+        <svg class="sf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Forge a study set
+      </a>
+      <button type="button" class="btn-cta ghost" id="sampleBtn">Try with sample notes</button>
+    </div>
+  </div>
+
+  <aside class="hero-deck sf-spotlight" aria-label="Study session metrics">
+    <div class="hero-deck-head">
+      <span>Live study telemetry</span>
+      <span class="hero-deck-badge">ON-DEVICE</span>
+    </div>
+    <div class="kv sf-stats" aria-live="polite">
+      <div class="stat"><b id="statDocs">0</b><span>Documents in library</span></div>
+      <div class="stat"><b id="statChapters">0 days</b><span>Active study streak</span></div>
+      <div class="stat"><b id="statDue">0</b><span>Flashcards due today</span></div>
+      <div class="stat"><b id="statWeak">—</b><span>Weakest quiz topic</span></div>
+    </div>
+    <div class="hero-deck-foot">
+      <span>Zero signup · Stored in browser</span>
+      <a href="#animation">Open lesson slides</a>
+    </div>
+  </aside>
+</section>
+
+<div class="sf-stage-rail-wrap no-print">
+  <nav class="sf-stage-rail" aria-label="Workspace sections">
+    <a href="#upload" data-section="upload" class="active"><b>01</b> Forge</a>
+    <a href="#notes" data-section="notes"><b>02</b> Notes</a>
+    <a href="#animation" data-section="animation"><b>03</b> Lesson Slides</a>
+    <a href="#flashcards" data-section="flashcards"><b>04</b> Flashcards</a>
+    <a href="#quiz" data-section="quiz"><b>05</b> Quiz</a>
+    <a href="#ask" data-section="ask"><b>06</b> Ask Notes</a>
+    <a href="#revision" data-section="revision"><b>07</b> Revision Sheet</a>
+  </nav>
+</div>
+
+<main class="sf-wrap">
+  <p class="hint sf-ai-statusline" id="aiStatus" aria-live="polite"></p>
+
+  <!-- ===== 01 · Upload and understand ===== -->
+  <section class="card sf-spotlight" id="upload" data-reveal aria-label="Upload study material">
+    <div class="sf-card-head">
+      <h3><span class="sf-step-num">01</span> Upload &amp; understand</h3>
+      <span class="sf-count">Nothing leaves your device</span>
+    </div>
+    <p style="margin-top:0">Drop a PDF, PowerPoint (.pptx), Word (.docx), photo of handwritten notes (cleaned with Otsu thresholding + OCR), or <code>.txt</code>/<code>.md</code> — or paste text directly. Subject, chapters, formulas, and key terms are extracted strictly from what you provide.</p>
+
+    <div class="sf-upload-split">
+      <div>
+        <div class="sf-drop" id="dropZone">
+          <span class="sf-drop-icon" aria-hidden="true">
+            <svg class="sf-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </span>
+          <span>Drop study files here<br><small>PDF · PPTX · DOCX · PNG/JPG (OCR) · TXT · MD — max 15&nbsp;MB each</small></span>
+          <button type="button" class="btn-small sf-add" id="chooseFilesBtn">
+            <svg class="sf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            Choose files
+          </button>
+          <input type="file" id="fileInput" accept=".pdf,.txt,.md,.docx,.pptx,.png,.jpg,.jpeg,.webp" multiple hidden>
+        </div>
+        <p class="hint" id="uploadStatus" aria-live="polite">Choose a file or paste text on the right — clean notes appear below in step 02.</p>
+        <p class="hint"><b>Handwriting photo tip:</b> shoot straight-on in even lighting with dark ink on clean paper; you can inspect and fix OCR text before saving.</p>
+      </div>
+
+      <form id="pasteForm" class="sf-form" style="margin-bottom:0">
+        <div class="sf-form-row sf-paste-row">
+          <input type="text" id="pasteTitle" placeholder="Title (e.g. Mechanics)" maxlength="80">
+          <input type="text" id="pasteSubject" placeholder="Subject (optional)" maxlength="40">
+          <select id="docKind" aria-label="Material type">
+            <option value="notes">Notes</option>
+            <option value="pastpaper">Past paper</option>
+          </select>
+        </div>
+        <textarea id="pasteText" rows="6" placeholder="…or paste lecture notes, textbook excerpts, or formulas here." required></textarea>
+        <div class="sf-flash-controls" style="margin-top:0">
+          <button type="submit" class="btn-small sf-add">+ Add material</button>
+          <span class="hint" style="margin:0">Tag as <b>Past paper</b> to prioritize repeated exam topics.</span>
+        </div>
+      </form>
+    </div>
+
+    <div class="sf-ocr-review" id="ocrReview" hidden>
+      <label class="sf-label" for="ocrText">OCR text from your photo — review any misread words before saving</label>
+      <textarea id="ocrText" rows="7" placeholder="OCR text will appear here…"></textarea>
+      <div class="sf-flash-controls">
+        <button type="button" class="btn-small sf-add" id="ocrUseBtn">Use this text</button>
+        <button type="button" class="btn-small" id="ocrCancelBtn">Cancel</button>
+      </div>
+    </div>
+
+    <h4 style="margin:18px 0 8px">Your library <span class="sf-count" id="docCount"></span></h4>
+    <ul class="sf-list" id="docList"></ul>
+    <div class="sf-flash-controls">
+      <button type="button" class="btn-small" id="shareBtn">Copy share link</button>
+      <button type="button" class="btn-small" id="exportBtn">Export (.json)</button>
+      <button type="button" class="btn-small" id="importBtn">Import (.json)</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+      <span class="hint" id="shareHint" style="margin:0">Share a link or JSON snapshot directly — no account required.</span>
+    </div>
+  </section>
+
+  <!-- ===== 02 · Clean notes ===== -->
+  <section class="card sf-spotlight" id="notes" data-reveal aria-label="Clean notes">
+    <div class="sf-card-head">
+      <h3><span class="sf-step-num">02</span> Clean notes, chapter by chapter</h3>
+      <div class="sf-notes-controls" style="margin-bottom:0">
+        <div class="sf-tabs sf-level-tabs" role="group" aria-label="Explanation level">
+          <button type="button" class="sf-tab sf-level-btn" data-level="beginner">Beginner</button>
+          <button type="button" class="sf-tab sf-level-btn active" data-level="normal">Normal</button>
+          <button type="button" class="sf-tab sf-level-btn" data-level="advanced">Advanced</button>
+        </div>
+        <button type="button" class="btn-small" id="genFlashBtn">Generate flashcards</button>
+        <button type="button" class="btn-small" id="listenBtn">
+          <svg class="sf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span class="sf-btn-label">Listen to notes</span>
+        </button>
+      </div>
+    </div>
+    <p class="hint" id="notesAiNote" aria-live="polite"></p>
+    <p id="notesEmpty" class="sf-empty">Upload material above or load the sample notes to inspect structured chapters, formulas, and key terms.</p>
+    <div id="notesContent" hidden>
+      <p class="sf-doc-line" id="notesMeta"></p>
+      <div id="chapterList"></div>
+      <h4 style="margin:18px 0 8px">Key terms</h4>
+      <div id="keyTermsList" class="sf-chips"></div>
+    </div>
+  </section>
+
+  <!-- ===== 03 · Animated Lesson Slide Deck ===== -->
+  <section class="card sf-spotlight sf-anim-deck no-print" id="animation" data-reveal="scale" aria-label="Animated summary">
+    <div class="sf-card-head">
+      <h3><span class="sf-step-num">03</span> Animated lesson slides <span class="sf-count">(music + voiceover)</span></h3>
+      <span class="sf-card-pos" id="animPos"></span>
+    </div>
+    <p style="margin-top:0">Play your summary as a choreographed slide deck: directional chapter reveals, centered kinetic concept builds, spotlighted formulas, and split definition cards — scored with WebAudio chords and browser voice narration.</p>
+
+    <div class="sf-anim-stage" id="animStage">
+      <div class="sf-anim-placeholder">
+        <div class="sf-anim-icon" aria-hidden="true">
+          <svg class="sf-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </div>
+        <p>Upload material or load the sample notes, then press Play to run the slide deck.</p>
+      </div>
+    </div>
+
+    <div class="sf-anim-progress" id="animProgressWrap" title="Click anywhere to jump to a slide">
+      <div class="sf-anim-progress-fill" id="animProgress"></div>
+    </div>
+
+    <div class="sf-anim-meta-bar">
+      <p class="hint" id="animCaption" aria-live="polite"></p>
+    </div>
+
+    <div class="sf-anim-transport">
+      <div class="sf-anim-group">
+        <button type="button" class="btn-small" id="animPrevBtn">Prev</button>
+        <button type="button" class="btn-small sf-add" id="animPlayBtn">
+          <svg class="sf-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span class="sf-btn-label">Play</span>
+        </button>
+        <button type="button" class="btn-small" id="animNextBtn">Next</button>
+        <button type="button" class="btn-small" id="animRestartBtn">Restart</button>
+      </div>
+
+      <div class="sf-anim-group">
+        <button type="button" class="btn-small" id="animMusicBtn" aria-pressed="true"><span class="sf-btn-label">Music on</span></button>
+        <button type="button" class="btn-small" id="animVoiceBtn" aria-pressed="true"><span class="sf-btn-label">Voice on</span></button>
+        <div class="sf-tabs sf-anim-speed" role="group" aria-label="Playback speed">
+          <button type="button" class="sf-tab sf-anim-speed-btn" data-speed="0.75">0.75×</button>
+          <button type="button" class="sf-tab sf-anim-speed-btn active" data-speed="1">1×</button>
+          <button type="button" class="sf-tab sf-anim-speed-btn" data-speed="1.5">1.5×</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sf-anim-dots" id="animDots" aria-label="Chapter slides"></div>
+  </section>
+
+  <div class="sf-grid">
+    <div class="sf-side">
+      <!-- ===== 04 · Flashcards ===== -->
+      <section class="card sf-spotlight" id="flashcards" data-reveal="left" aria-label="Flashcards">
+        <div class="sf-card-head">
+          <h3><span class="sf-step-num">04</span> Flashcards <span class="sf-count" id="cardCount"></span></h3>
+          <div class="sf-anim-group">
+            <button type="button" class="btn-small" id="openFlashFullBtn">
+              <svg class="sf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              Full screen
+            </button>
+            <button type="button" class="btn-small sf-add" id="genFlashBtn2">Generate from notes</button>
+          </div>
+        </div>
+        <form id="cardForm" class="sf-form">
+          <input type="text" id="cardFront" placeholder="Front — question or term" maxlength="180" required>
+          <input type="text" id="cardBack" placeholder="Back — answer or definition" maxlength="280" required>
+          <div class="sf-form-row" style="grid-template-columns:1fr auto">
+            <input type="text" id="cardTag" placeholder="Tag (optional)" maxlength="30">
+            <button type="submit" class="btn-small sf-add">+ Add card</button>
+          </div>
+        </form>
+        <div class="sf-flash-wrap" id="flashWrap">
+          <button type="button" class="sf-flash" id="flashCard" aria-label="Flashcard. Activate to flip.">
+            <span class="sf-flash-inner" id="flashInner">
+              <span class="sf-flash-face sf-flash-front"><small id="flashTag">Tap card to flip</small><strong id="flashFront">Generate cards from your notes, or add one above</strong></span>
+              <span class="sf-flash-face sf-flash-back"><small>Answer</small><strong id="flashBack">—</strong></span>
+            </span>
+          </button>
+        </div>
+        <div class="sf-flash-controls">
+          <button type="button" class="btn-small" id="prevCard">Prev</button>
+          <span class="sf-card-pos" id="cardPos"></span>
+          <button type="button" class="btn-small" id="shuffleCards">Shuffle</button>
+          <button type="button" class="btn-small" id="nextCard">Next</button>
+        </div>
+        <div class="sf-flash-controls sf-grades" role="group" aria-label="Grade this card (spaced repetition)">
+          <button type="button" class="btn-small" data-grade="0">Again</button>
+          <button type="button" class="btn-small" data-grade="3">Hard</button>
+          <button type="button" class="btn-small" data-grade="4">Good</button>
+          <button type="button" class="btn-small" data-grade="5">Easy</button>
+          <button type="button" class="btn-small sf-delete" id="deleteCard">Delete</button>
+        </div>
+        <p class="hint" id="cardStats"></p>
+        <p class="hint">Drag card or tap to flip · Shortcuts: <b>Space</b> flip · <b>Left / Right</b> slide · <b>1–4</b> grade</p>
+      </section>
+
+      <!-- ===== 05 · Quiz ===== -->
+      <section class="card sf-spotlight" id="quiz" data-reveal="left" aria-label="Quiz from your notes">
+        <div class="sf-card-head">
+          <h3><span class="sf-step-num">05</span> Quiz yourself</h3>
+        </div>
+        <p style="margin-top:0">MCQs, fill-in-the-blanks, and short answers drawn directly from your material, each citing the exact source line.</p>
+        <div class="sf-form-row sf-quiz-row">
+          <select id="quizCount" aria-label="Number of questions">
+            <option value="5">5 questions</option>
+            <option value="10" selected>10 questions</option>
+            <option value="15">15 questions</option>
+          </select>
+          <button type="button" class="btn-small sf-add" id="genQuizBtn">Generate quiz</button>
+        </div>
+        <div id="quizBox" hidden style="margin-top:14px">
+          <p class="hint" id="quizProgress"></p>
+          <h4 id="quizQuestion" style="margin:8px 0 12px;line-height:1.5;white-space:pre-line"></h4>
+          <div id="quizOptions" class="sf-quiz-options"></div>
+          <div id="quizInputWrap" hidden>
+            <input type="text" id="quizAnswerInput" class="sf-quiz-input" placeholder="Type your answer…" autocomplete="off">
+          </div>
+          <p id="quizFeedback" aria-live="polite" style="line-height:1.6;font-size:14px"></p>
+          <div class="sf-flash-controls">
+            <button type="button" class="btn-small sf-add" id="quizCheckBtn">Check answer</button>
+            <button type="button" class="btn-small" id="quizNextBtn" hidden>Next question</button>
+            <span class="sf-card-pos" id="quizScore"></span>
+          </div>
+        </div>
+        <div id="weakTopicsWrap" hidden>
+          <h4 style="margin:18px 0 8px">Weak topics (from your quiz scores)</h4>
+          <div id="weakTopicsList" class="sf-chips"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="sf-side">
+      <!-- ===== 06 · Ask your notes ===== -->
+      <section class="card sf-spotlight" id="ask" data-reveal="right" aria-label="Ask your notes">
+        <div class="sf-card-head">
+          <h3><span class="sf-step-num">06</span> Ask your notes</h3>
+        </div>
+        <form id="askForm" class="sf-form sf-ask-row">
+          <input type="text" id="askInput" placeholder="e.g. What is Newton's second law?" maxlength="200" required>
+          <button type="submit" class="btn-small sf-add">Ask</button>
+        </form>
+        <div id="chatLog" class="sf-chat" aria-live="polite">
+          <p class="sf-empty">Answers quote only the closest matching passages of your uploaded material along with chapter and page reference.</p>
+        </div>
+      </section>
+
+      <!-- ===== 07 · Revision sheet ===== -->
+      <section class="card sf-spotlight sf-revision" id="revision" data-reveal="right" aria-label="Revision sheet">
+        <div class="sf-card-head">
+          <h3><span class="sf-step-num">07</span> Revision sheet</h3>
+        </div>
+        <p style="margin-top:0">One dense printable page: key theory, formulas, glossary, and topic priorities ranked from past papers or your weakest quiz topics.</p>
+        <div class="sf-flash-controls">
+          <button type="button" class="btn-small sf-add" id="genRevisionBtn">Generate revision sheet</button>
+          <button type="button" class="btn-small sf-layout-btn" data-layout="compact">Compact</button>
+          <button type="button" class="btn-small sf-layout-btn active" data-layout="roomy">Roomy</button>
+          <button type="button" class="btn-small" id="printRevisionBtn">Print / Save PDF</button>
+        </div>
+        <label class="sf-label" for="revisionEditor" style="margin-top:16px">Sheet text (editable)</label>
+        <textarea id="revisionEditor" rows="11" class="sf-revision-editor" placeholder="Generate a sheet from your active document, then edit freely before printing."></textarea>
+        <h4 style="margin:18px 0 8px">Print preview</h4>
+        <div id="revisionPreview" class="sf-revision-preview roomy"><p class="sf-empty">Your printable broadsheet will appear here.</p></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="card sf-spotlight no-print" data-reveal aria-label="How StudyForge works">
+    <h3>How STUDYFORGE works</h3>
+    <div class="sf-steps">
+      <div><b>1. Upload &amp; extract</b><p>PDF text extraction, DOCX/PPTX XML parsing, and cleaned handwriting OCR run directly in your browser with automatic chapter detection.</p></div>
+      <div><b>2. Forge the study set</b><p>Key sentences, definitions, and equations transform into layered notes, a narrated slide deck, flashcards, and quiz items.</p></div>
+      <div><b>3. Revise on repeat</b><p>Grade cards with SM-2 intervals, spot weak quiz chapters automatically, and print a single-page revision sheet.</p></div>
+    </div>
+  </section>
+
+  <section class="card sf-spotlight thank-card no-print" id="thankyou" data-reveal aria-label="Thank you">
+    <div class="thank-mark" aria-hidden="true">
+      <svg class="sf-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+    </div>
+    <h2>Crafted with vision. Built with purpose.</h2>
+    <div class="thank-message">
+      <p>This software is more than just notes and flashcards — it is your own pages transformed into something you can actually revise from.</p>
+      <p>Designed, developed, and brought to life with dedication, creativity, and countless hours of work — right in your browser, free for every student.</p>
+    </div>
+    <div class="thank-sign">— Marco</div>
+    <p class="thank-role">DEVELOPER &amp; CREATOR</p>
+    <div class="cta-row">
+      <a class="btn-cta" href="#upload">Forge a study set</a>
+      <a class="btn-cta ghost" href="studyforge-features.html">See all features</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="no-print">
+  <span>STUDYFORGE · Notes in, exam-ready study set out · Documents stay in your browser</span>
+  <span class="sf-foot-links">
+    <a href="studyforge-features.html">Features</a>
+    <a href="studyforge-thankyou.html">Thank You</a>
+  </span>
+</footer>
+
+<!-- ===== Full-Screen Flashcards Studio (ReactBits LiquidDrag) ===== -->
+<div class="sf-fs-overlay no-print" id="flashFsModal" hidden>
+  <div class="sf-fs-shell" role="dialog" aria-modal="true" aria-labelledby="fsFlashTitle">
+    <header class="sf-fs-top">
+      <div class="sf-fs-brand">
+        <span class="brand-mark" aria-hidden="true">📚</span>
+        <div>
+          <strong id="fsFlashTitle">Flashcards Studio</strong>
+          <span id="fsCardStats">Generate cards from your notes, or add one in Forge</span>
+        </div>
+      </div>
+      <div class="sf-fs-top-actions">
+        <span class="sf-card-pos" id="fsCardPos"></span>
+        <button type="button" class="btn-small" id="fsShuffleBtn">Shuffle</button>
+        <button type="button" class="btn-small" id="fsCloseBtn" aria-label="Exit full screen">
+          <svg class="sf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          Exit
+        </button>
+      </div>
+    </header>
+
+    <div class="sf-fs-stage">
+      <button type="button" class="sf-fs-arrow sf-fs-prev" id="fsPrevBtn" aria-label="Previous flashcard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+
+      <div class="sf-flash-wrap sf-fs-flash-wrap" id="fsFlashWrap">
+        <button type="button" class="sf-flash sf-fs-flash" id="fsFlashCard" aria-label="Full screen flashcard. Activate to flip.">
+          <span class="sf-flash-inner sf-fs-flash-inner" id="fsFlashInner">
+            <span class="sf-flash-face sf-flash-front"><small id="fsFlashTag">Tap card to flip</small><strong id="fsFlashFront">Generate cards from your notes, or add one first</strong></span>
+            <span class="sf-flash-face sf-flash-back"><small>Answer</small><strong id="fsFlashBack">—</strong></span>
+          </span>
+        </button>
+      </div>
+
+      <button type="button" class="sf-fs-arrow sf-fs-next" id="fsNextBtn" aria-label="Next flashcard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="sf-fs-dock">
+      <div class="sf-fs-grades" role="group" aria-label="Grade this card (spaced repetition)">
+        <button type="button" class="btn-small" data-fs-grade="0">Again <span>1</span></button>
+        <button type="button" class="btn-small" data-fs-grade="3">Hard <span>2</span></button>
+        <button type="button" class="btn-small" data-fs-grade="4">Good <span>3</span></button>
+        <button type="button" class="btn-small" data-fs-grade="5">Easy <span>4</span></button>
+      </div>
+      <p class="hint">Drag card left or right to slide · Tap or Space to flip · 1–4 to grade · Esc to exit</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ProjectForge popup (shown once after completing a quiz) ===== -->
+<div class="sf-modal-overlay no-print" id="pfPopup" hidden>
+  <div class="sf-modal" role="dialog" aria-modal="true" aria-labelledby="pfPopupTitle">
+    <button type="button" class="sf-modal-close" id="pfClose" aria-label="Close">✕</button>
+    <div class="sf-modal-mark" aria-hidden="true">
+      <svg class="sf-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 12-8.5 8.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L12 9"/><path d="M17.64 15 22 10.64"/><path d="m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91"/></svg>
+    </div>
+    <h2 id="pfPopupTitle">Your study set is forged</h2>
+    <p>That step was built by <b>STUDYFORGE</b> directly from your own notes.</p>
+    <p>Building a hardware or software project from this theory? <b>PROJECTFORGE</b> turns any engineering idea into a build-ready blueprint: BOM, wiring, code, and roadmap.</p>
+    <div class="sf-modal-actions">
+      <a class="btn-cta" href="https://projectforge.netlify.app/" target="_blank" rel="noopener" id="pfVisit">Visit ProjectForge</a>
+      <button type="button" class="btn-cta ghost" id="pfKeep">Keep studying</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.0.5/tesseract.min.js"></script>
+<script src="studyforge-liquid.js?v=8"></script>
+<script src="studyforge.js?v=8"></script>
+<script src="studyforge-fx.js?v=8"></script>
+<script>
+(function(){var s=document.getElementById('themeSelect');if(!s)return;s.value=document.documentElement.dataset.theme||'midnight';s.addEventListener('change',function(){document.documentElement.dataset.theme=s.value;try{localStorage.setItem('studyforge_theme_v1',s.value);}catch(e){}});})();
+</script>
+</body>
+</html>
