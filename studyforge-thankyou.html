@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You — STUDYFORGE</title>
+<meta name="description" content="A thank-you message from Marco, Developer & Creator of STUDYFORGE — crafted with vision, built with purpose. Notes in, exam-ready study set out.">
+<meta name="theme-color" content="#08090c">
+<script>try{var __t=localStorage.getItem('studyforge_theme_v1');if(__t)document.documentElement.dataset.theme=__t;}catch(e){}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="STUDYFORGE">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="studyforge.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="studyforge.css?v=5">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+</head>
+<body>
+
+<canvas class="sf-ambient-canvas no-print" id="sfAmbientCanvas" aria-hidden="true"></canvas>
+
+<header class="topbar no-print">
+  <a class="brand" href="studyforge.html"><span class="brand-mark">📚</span> STUDY<span class="accent">FORGE</span></a>
+  <nav class="topnav">
+    <select class="theme-select" id="themeSelect" aria-label="App theme">
+      <option value="midnight">🌙 Midnight</option>
+      <option value="ocean">🌊 Ocean</option>
+      <option value="royal">🔮 Royal</option>
+      <option value="forest">🌿 Forest</option>
+      <option value="light">☀️ Light</option>
+      <option value="vintage">🕰️ Vintage</option>
+    </select>
+    <a href="studyforge.html">Forge</a>
+    <a href="studyforge-features.html">Features</a>
+    <a href="studyforge-thankyou.html" class="active">Thank You</a>
+  </nav>
+</header>
+
+<main class="thank-wrap">
+  <section class="card sf-spotlight thank-card" data-reveal="scale">
+    <div class="thank-mark" aria-hidden="true">
+      <svg class="sf-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+    </div>
+    <h2>Crafted with vision. Built with purpose.</h2>
+    <div class="thank-message">
+      <p>This software is more than just notes and flashcards — it is your own pages transformed into something you can actually revise from.</p>
+      <p>Designed, developed, and brought to life with dedication, creativity, and countless hours of work — right in your browser, free for every student.</p>
+      <p>Thank you for being a part of this journey. Your trust inspires the next innovation.</p>
+    </div>
+    <div class="thank-sign">— Marco</div>
+    <p class="thank-role">DEVELOPER &amp; CREATOR</p>
+    <div class="cta-row">
+      <a class="btn-cta" href="studyforge.html#upload">Forge a study set</a>
+      <a class="btn-cta ghost" href="studyforge-features.html">See all features</a>
+    </div>
+  </section>
+
+  <section class="card sf-spotlight pf-promo" data-reveal>
+    <div class="pf-mark" aria-hidden="true">
+      <svg class="sf-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 12-8.5 8.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L12 9"/><path d="M17.64 15 22 10.64"/><path d="m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91"/></svg>
+    </div>
+    <div class="pf-body">
+      <h3>Learned the theory? Now build it.</h3>
+      <p><b>PROJECTFORGE</b> — the sister app of STUDYFORGE — turns any engineering idea into a build-ready blueprint: components with market prices, BOM, wiring, software code, and a week-by-week roadmap.</p>
+    </div>
+    <a class="btn-cta" href="https://projectforge.netlify.app/" target="_blank" rel="noopener">Visit ProjectForge</a>
+  </section>
+</main>
+
+<footer class="no-print">
+  <span>STUDYFORGE · Notes in, exam-ready study set out</span>
+  <span class="sf-foot-links">
+    <a href="studyforge.html">Forge</a>
+    <a href="studyforge-features.html">Features</a>
+    <a href="studyforge-thankyou.html">Thank You</a>
+  </span>
+</footer>
+
+<script src="studyforge-fx.js?v=5"></script>
+<script>
+(function(){var s=document.getElementById('themeSelect');if(!s)return;s.value=document.documentElement.dataset.theme||'midnight';s.addEventListener('change',function(){document.documentElement.dataset.theme=s.value;try{localStorage.setItem('studyforge_theme_v1',s.value);}catch(e){}});})();
+</script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Features — STUDYFORGE</title>
+<meta name="description" content="Every STUDYFORGE feature in one place: Forge (upload PDFs, slides, Word and handwritten-note photos), clean chapter notes, an animated summary with music and voiceover, SM-2 flashcards, quizzes with explanations, ask-your-notes answers with page references, and a printable one-page revision sheet. Free for every student, right in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STUDYFORGE">
+<meta property="og:title" content="STUDYFORGE Features — Forge, Notes, Animated Summary, Flashcards, Quiz & Revision Sheet">
+<meta property="og:description" content="Upload your material. Get clean notes, an animated summary with music and voiceover, flashcards, quizzes and a printable revision sheet — all built-in from your own material.">
+<meta name="theme-color" content="#08090c">
+<script>try{var __t=localStorage.getItem('studyforge_theme_v1');if(__t)document.documentElement.dataset.theme=__t;}catch(e){}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="STUDYFORGE">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="studyforge.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="studyforge.css?v=5">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+</head>
+<body>
+
+<canvas class="sf-ambient-canvas no-print" id="sfAmbientCanvas" aria-hidden="true"></canvas>
+
+<header class="topbar no-print">
+  <a class="brand" href="studyforge.html"><span class="brand-mark">📚</span> STUDY<span class="accent">FORGE</span></a>
+  <nav class="topnav">
+    <select class="theme-select" id="themeSelect" aria-label="App theme">
+      <option value="midnight">🌙 Midnight</option>
+      <option value="ocean">🌊 Ocean</option>
+      <option value="royal">🔮 Royal</option>
+      <option value="forest">🌿 Forest</option>
+      <option value="light">☀️ Light</option>
+      <option value="vintage">🕰️ Vintage</option>
+    </select>
+    <a href="studyforge.html">Forge</a>
+    <a href="studyforge-features.html" class="active">Features</a>
+    <a href="studyforge-thankyou.html">Thank You</a>
+  </nav>
+</header>
+
+<section class="hero hero-centered no-print">
+  <div class="hero-copy">
+    <div class="hero-kicker"><span class="hero-dot" aria-hidden="true"></span> Complete revision suite · Runs on your device</div>
+    <h1>
+      <span class="hero-line"><span>Every tool to revise,</span></span>
+      <span class="hero-line"><span class="accent">in one quiet studio.</span></span>
+    </h1>
+    <p>Upload once — STUDYFORGE builds chapter notes, a narrated lesson slide deck, SM-2 flashcards, grounded quizzes, citation-backed answers, and a printable broadsheet right on your device.</p>
+    <div class="cta-row">
+      <a class="btn-cta" href="studyforge.html#upload">Start forging</a>
+      <a class="btn-cta ghost" href="studyforge.html#animation">Watch lesson slides</a>
+    </div>
+  </div>
+</section>
+
+<main class="sf-home-wrap">
+  <div class="steps3" data-reveal>
+    <div class="feature-card sf-spotlight">
+      <div>
+        <div class="fc-icon" aria-hidden="true"><svg class="sf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+        <h3>01. Upload anything</h3>
+        <p>PDF, PowerPoint (.pptx), Word (.docx), handwriting photos (OCR), TXT/MD, or pasted text. Subject, chapters, and topics detect automatically.</p>
+      </div>
+    </div>
+    <div class="feature-card sf-spotlight">
+      <div>
+        <div class="fc-icon" aria-hidden="true"><svg class="sf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 9h8M8 13h6M8 17h4"/></svg></div>
+        <h3>02. Forged on your device</h3>
+        <p>Notes, flashcards, quiz questions, citations, and the revision sheet are built directly from your sentences and equations — instantaneously.</p>
+      </div>
+    </div>
+    <div class="feature-card sf-spotlight">
+      <div>
+        <div class="fc-icon" aria-hidden="true"><svg class="sf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
+        <h3>03. Revise like a film</h3>
+        <p>Play the slide-synchronized summary with generated ambient chords and voiceover, drill SM-2 cards, test weak chapters, then print.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="feature-grid" data-reveal>
+    <div class="feature-card fc-wide sf-spotlight">
+      <div>
+        <div class="fc-icon" aria-hidden="true"><svg class="sf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        <h4>Forge — Upload &amp; understand</h4>
+        <p>Drop a PDF, slides, Word file, or photo of handwritten notes cleaned with Otsu binarization before OCR. Every card and answer below stays strictly grounded in your uploaded material.</p>
+      </div>
+      <a class="open-link" href="studyforge.html#upload">Open Forge</a>
+    </div>
+    <div class="feature-card fc-wide sf-spotlight">
+      <div>
+        <div class="fc-icon" aria-hidden="true"><svg class="sf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
+        <h4>Animated lesson slide deck</h4>
+        <p>Chapters unfold across directional slide transitions: title reveals, centered kinetic concept builds, spotlighted formula plaques, and split definition cards with WebAudio chords and voice narration.</p>
+      </div>
+      <a class="open-link" href="studyforge.html#animation">Play the slides</a>
+    </div>
+    <div class="feature-card sf-spotlight">
+      <div>
+        <div class="fc-icon" aria-hidden="true"><svg class="sf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div>
+        <h4>Clean notes</h4>
+        <p>Chapter-by-chapter summaries with formatted equations and key terms. Switch between Beginner, Normal, and Advanced depth.</p>
+      </div>
+      <a class="open-link" href="studyforge.html#notes">Open Notes</a>
+    </div>
+    <div class="feature-card sf-spotlight">
+      <div>
+        <div class="fc-icon" aria-hidden="true"><svg class="sf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <h4>Flashcards (SM-2)</h4>
+        <p>Auto-generated cloze cards or custom pairs. Grade Again, Hard, Good, or Easy so difficult cards return sooner.</p>
+      </div>
+      <a class="open-link" href="studyforge.html#flashcards">Open Flashcards</a>
+    </div>
+    <div class="feature-card sf-spotlight">
+      <div>
+        <div class="fc-icon" aria-hidden="true"><svg class="sf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <h4>Quiz yourself</h4>
+        <p>MCQs, fill-in-the-blanks, and short answers citing the source sentence, feeding your weak-topic tracker automatically.</p>
+      </div>
+      <a class="open-link" href="studyforge.html#quiz">Open Quiz</a>
+    </div>
+    <div class="feature-card sf-spotlight">
+      <div>
+        <div class="fc-icon" aria-hidden="true"><svg class="sf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h4>Ask your notes</h4>
+        <p>Ask a question and receive passages strictly from your upload with exact chapter and page references.</p>
+      </div>
+      <a class="open-link" href="studyforge.html#ask">Ask a question</a>
+    </div>
+    <div class="feature-card sf-spotlight">
+      <div>
+        <div class="fc-icon" aria-hidden="true"><svg class="sf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></div>
+        <h4>Revision sheet</h4>
+        <p>One dense printable broadsheet combining key theory, formulas, glossary, and past-paper priorities.</p>
+      </div>
+      <a class="open-link" href="studyforge.html#revision">Make my sheet</a>
+    </div>
+    <div class="feature-card sf-spotlight">
+      <div>
+        <div class="fc-icon" aria-hidden="true"><svg class="sf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <h4>Private &amp; portable</h4>
+        <p>No account or server storage. Share study sets via encoded link or JSON export, and listen to notes hands-free.</p>
+      </div>
+      <a class="open-link" href="studyforge.html#upload">Share or export</a>
+    </div>
+  </div>
+
+  <section class="card sf-spotlight pf-promo" data-reveal style="margin-top:20px">
+    <div class="pf-mark" aria-hidden="true">
+      <svg class="sf-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 12-8.5 8.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L12 9"/><path d="M17.64 15 22 10.64"/><path d="m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91"/></svg>
+    </div>
+    <div class="pf-body">
+      <h3>Next step: build a project from this theory?</h3>
+      <p>STUDYFORGE helps you master the theory. <b>PROJECTFORGE</b> — its sister app — turns engineering ideas into build-ready blueprints: components with market prices, BOM, wiring, software code, and a week-by-week roadmap.</p>
+    </div>
+    <a class="btn-cta" href="https://projectforge.netlify.app/" target="_blank" rel="noopener">Visit ProjectForge</a>
+  </section>
+</main>
+
+<footer class="no-print">
+  <span>STUDYFORGE · Notes in, exam-ready study set out · Documents stay in this browser</span>
+  <span class="sf-foot-links">
+    <a href="studyforge.html">Forge</a>
+    <a href="studyforge-thankyou.html">Thank You</a>
+  </span>
+</footer>
+
+<script src="studyforge-fx.js?v=5"></script>
+<script>
+(function(){var s=document.getElementById('themeSelect');if(!s)return;s.value=document.documentElement.dataset.theme||'midnight';s.addEventListener('change',function(){document.documentElement.dataset.theme=s.value;try{localStorage.setItem('studyforge_theme_v1',s.value);}catch(e){}});})();
+</script>
+</body>
+</html>

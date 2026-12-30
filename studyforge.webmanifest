@@ -1,0 +1,42 @@
+{
+  "name": "STUDYFORGE — Study Set Generator",
+  "short_name": "STUDYFORGE",
+  "description": "Upload PDFs, slides, handwritten-note photos or pasted text. Get clean notes, SM-2 flashcards, quizzes with explanations, ask-your-notes answers with page references, and a printable revision sheet.",
+  "id": "./studyforge.html",
+  "start_url": "./studyforge.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0d0f13",
+  "theme_color": "#0d0f13",
+  "lang": "en",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Upload material",
+      "short_name": "Upload",
+      "description": "Upload PDFs, photos or paste text to forge a study set",
+      "url": "./studyforge.html#upload"
+    },
+    {
+      "name": "Revision sheet",
+      "short_name": "Revision",
+      "description": "Generate and print your one-page revision sheet",
+      "url": "./studyforge.html#revision"
+    }
+  ]
+}
